@@ -1,0 +1,221 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Tomar Turno | Clínica Universitaria</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="barra-superior">
+        <a href="index.html" class="marca-clinica">
+            <div class="marca-icono">+</div>
+            <div>
+                <h1>Clínica Universitaria</h1>
+                <div class="subtitulo">Gestión de turnos</div>
+            </div>
+        </a>
+        <nav class="menu-navegacion">
+            <a href="toma-turno.html" class="activo">Tomar turno <small>Pacientes</small></a>
+            <a href="pantalla-espera.html">Sala de espera <small>Pantalla pública</small></a>
+            <a href="recepcionista.html">Recepción <small>Personal</small></a>
+            <a href="abpr-pruebas.html">Pruebas ABPr <small>Fase 3</small></a>
+            <span class="badge-accesible">Diseño accesible</span>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <div>
+                <div class="eyebrow">BIENVENIDO</div>
+                <h2 class="titulo-grande">Toma tu turno</h2>
+                <p class="descripcion-pagina">Selecciona el servicio que necesitas. Es rápido y sencillo.</p>
+            </div>
+            <span class="pill-disponible"><span class="punto-verde"></span> Servicio disponible</span>
+        </div>
+
+        <div class="grilla-principal">
+            <!-- Columna izquierda: formulario paso 1 y paso 2 -->
+            <section class="tarjeta">
+                <div id="alertaTurno" class="mensaje-estado"></div>
+
+                <form id="formTurno">
+                    <div class="paso-cabecera">
+                        <div class="paso-numero">1</div>
+                        <div>
+                            <h2 style="margin-bottom:2px;">Selecciona un área</h2>
+                            <p class="texto-ayuda" style="margin-bottom:0;">¿En qué podemos ayudarte hoy?</p>
+                        </div>
+                    </div>
+
+                    <div class="opciones-area" id="grupoAreas">
+                        <button type="button" class="opcion-area-btn seleccionado" data-area="Medicina General">
+                            <div class="icono-area">+</div>
+                            <div>
+                                <strong>Medicina General</strong>
+                                <span>Consulta general</span>
+                            </div>
+                        </button>
+                        <button type="button" class="opcion-area-btn" data-area="Odontología">
+                            <div class="icono-area">O</div>
+                            <div>
+                                <strong>Odontología</strong>
+                                <span>Salud oral</span>
+                            </div>
+                        </button>
+                        <button type="button" class="opcion-area-btn" data-area="Enfermería">
+                            <div class="icono-area">♥</div>
+                            <div>
+                                <strong>Enfermería</strong>
+                                <span>Procedimientos</span>
+                            </div>
+                        </button>
+                        <button type="button" class="opcion-area-btn" data-area="Atención Prioritaria">
+                            <div class="icono-area">★</div>
+                            <div>
+                                <strong>Atención Prioritaria</strong>
+                                <span>Atención preferencial</span>
+                            </div>
+                        </button>
+                    </div>
+
+                    <div class="paso-cabecera">
+                        <div class="paso-numero">2</div>
+                        <div>
+                            <h2 style="margin-bottom:2px;">Ingresa tus datos</h2>
+                            <p class="texto-ayuda" style="margin-bottom:0;">Los usaremos únicamente para identificar tu turno.</p>
+                        </div>
+                    </div>
+
+                    <div class="grilla-2" style="gap:14px;">
+                        <div class="campo-formulario">
+                            <label for="inputCedula">Cédula de ciudadanía</label>
+                            <input type="text" id="inputCedula" placeholder="Ej. 1718452310" maxlength="10" required>
+                        </div>
+                        <div class="campo-formulario">
+                            <label for="inputNombre">Nombre completo</label>
+                            <input type="text" id="inputNombre" placeholder="Escribe tu nombre" required>
+                        </div>
+                    </div>
+
+                    <div class="caja-preferencial">
+                        <div class="caja-preferencial-izq">
+                            <input type="checkbox" id="checkPrioridad">
+                            <label for="checkPrioridad" style="cursor:pointer;">
+                                <strong style="display:block; font-size:0.95rem;">Soy adulto mayor o requiero atención preferencial</strong>
+                                <span style="font-size:0.84rem; color:#607284;">Te ubicaremos en la fila de atención prioritaria.</span>
+                            </label>
+                        </div>
+                        <span style="color:#1e7e4f; font-weight:800;">Preferencial</span>
+                    </div>
+
+                    <button type="submit" class="btn btn-primario btn-grande">
+                        Generar mi turno &rsaquo;
+                    </button>
+                    <p style="text-align:center; font-size:0.8rem; color:#8293a3; margin-top:10px;">
+                        Tus datos están protegidos y no serán almacenados después de la atención.
+                    </p>
+                </form>
+            </section>
+
+            <!-- Columna derecha: comprobante de turno -->
+            <aside class="tarjeta">
+                <div style="display:flex; justify-content:space-between; align-items:center;">
+                    <div>
+                        <div class="eyebrow" style="margin-bottom:2px;">TU COMPROBANTE</div>
+                        <strong id="estadoComprobante" style="font-size:1rem;">Vista previa</strong>
+                    </div>
+                    <span class="punto-verde"></span>
+                </div>
+
+                <div class="ticket-panel-numero">
+                    <div style="font-size:0.78rem; font-weight:700; color:#607284; letter-spacing:1px;">TURNO</div>
+                    <div class="ticket-numero" id="ticketCodigo">M-006</div>
+                    <div class="pill-servicio" id="ticketArea">Medicina General</div>
+                    <div id="ticketPaciente" style="margin-top:8px; font-size:0.92rem; color:#162a3d; font-weight:600;"></div>
+                </div>
+
+                <div class="ticket-metricas">
+                    <div>
+                        <div style="font-size:0.82rem; color:#607284;">Personas delante</div>
+                        <div class="metrica-valor" id="metricaPersonas">5</div>
+                    </div>
+                    <div>
+                        <div style="font-size:0.82rem; color:#607284;">Tiempo estimado</div>
+                        <div class="metrica-valor" id="metricaTiempo">20 min</div>
+                    </div>
+                </div>
+
+                <div style="background:#f8fafc; border:1px solid #e2e8f0; border-radius:10px; padding:12px; margin-top:16px; font-size:0.85rem; color:#607284;">
+                    Cuando generes tu turno, observa el código en la pantalla de sala de espera para saber a qué consultorio dirigirte.
+                </div>
+            </aside>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        let areaSeleccionada = "Medicina General";
+
+        const botonesArea = document.querySelectorAll(".opcion-area-btn");
+        botonesArea.forEach(function (boton) {
+            boton.addEventListener("click", function () {
+                botonesArea.forEach(function (b) { b.classList.remove("seleccionado"); });
+                boton.classList.add("seleccionado");
+                areaSeleccionada = boton.getAttribute("data-area");
+                document.getElementById("ticketArea").textContent = areaSeleccionada;
+            });
+        });
+
+        function actualizarVistaPrevia() {
+            const cola = obtenerColaEnEspera();
+            document.getElementById("metricaPersonas").textContent = String(cola.length);
+            document.getElementById("metricaTiempo").textContent = ((cola.length + 1) * 4) + " min";
+        }
+
+        document.getElementById("formTurno").addEventListener("submit", function (evento) {
+            evento.preventDefault();
+
+            const cedula = document.getElementById("inputCedula").value;
+            const nombre = document.getElementById("inputNombre").value;
+            const esPrioritario = document.getElementById("checkPrioridad").checked;
+            const alerta = document.getElementById("alertaTurno");
+
+            const resultado = registrarNuevoTurno(cedula, nombre, areaSeleccionada, esPrioritario);
+
+            if (!resultado.ok) {
+                alerta.className = "mensaje-estado mensaje-error visible";
+                alerta.textContent = resultado.mensaje;
+                return;
+            }
+
+            alerta.className = "mensaje-estado mensaje-ok visible";
+            alerta.textContent = "¡Turno generado con éxito! Toma asiento y observa la pantalla de espera.";
+
+            document.getElementById("estadoComprobante").textContent = "Turno confirmado";
+            document.getElementById("ticketCodigo").textContent = resultado.turno.codigo;
+            document.getElementById("ticketArea").textContent = resultado.turno.area;
+            document.getElementById("ticketPaciente").textContent = "Paciente: " + resultado.turno.nombre;
+            document.getElementById("metricaPersonas").textContent = String(resultado.personasAntes);
+            document.getElementById("metricaTiempo").textContent = resultado.minutosEstimados + " min";
+
+            document.getElementById("formTurno").reset();
+        });
+
+        actualizarVistaPrevia();
+        suscribirCambios(actualizarVistaPrevia);
+
+        if (new URLSearchParams(window.location.search).get("demo") === "nuevo") {
+            const alerta = document.getElementById("alertaTurno");
+            alerta.className = "mensaje-estado mensaje-ok visible";
+            alerta.textContent = "¡Turno generado con éxito! Toma asiento y observa la pantalla de espera.";
+            document.getElementById("estadoComprobante").textContent = "Turno confirmado";
+            document.getElementById("ticketCodigo").textContent = "M-006";
+            document.getElementById("ticketArea").textContent = "Medicina General";
+            document.getElementById("ticketPaciente").textContent = "Paciente: María José Andrade";
+            document.getElementById("metricaPersonas").textContent = "5";
+            document.getElementById("metricaTiempo").textContent = "20 min";
+        }
+    </script>
+</body>
+</html>

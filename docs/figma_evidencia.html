@@ -1,0 +1,77 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <title>Prototipo en Figma - Clínica Universitaria</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #1e1e1e;
+            color: #ffffff;
+            padding: 20px;
+        }
+        .barra {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding-bottom: 12px;
+            margin-bottom: 16px;
+            border-bottom: 1px solid #3c3c3c;
+        }
+        .barra h1 { font-size: 1.05rem; font-weight: 600; }
+        .tag {
+            background: #0d99ff;
+            color: #fff;
+            font-size: 0.8rem;
+            font-weight: 700;
+            padding: 4px 10px;
+            border-radius: 6px;
+        }
+        .lienzo {
+            background: #e5e7eb;
+            border-radius: 12px;
+            padding: 20px;
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 18px;
+        }
+        .marco {
+            background: #ffffff;
+            border-radius: 10px;
+            padding: 12px;
+            color: #162a3d;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.12);
+        }
+        .marco-titulo {
+            font-size: 0.82rem;
+            font-weight: 700;
+            color: #0d99ff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .marco img {
+            width: 100%;
+            border-radius: 6px;
+            border: 1px solid #d1dce5;
+            display: block;
+        }
+    </style>
+</head>
+<body>
+    <div class="barra">
+        <h1>Figma — Prototipo Navegable: Sistema de Gestión de Turnos (Clínica Universitaria)</h1>
+        <span class="tag">Diseño Validado (Fase 1)</span>
+    </div>
+    <div class="lienzo">
+        <div class="marco">
+            <div class="marco-titulo">Pantalla 1 / Tomar Turno (Pacientes)</div>
+            <img src="figma_toma_turno.png" alt="Prototipo Figma Tomar Turno">
+        </div>
+        <div class="marco">
+            <div class="marco-titulo">Pantalla 2 / Sala de Espera (Pública)</div>
+            <img src="figma_sala_espera.jpg" alt="Prototipo Figma Sala de Espera">
+        </div>
+    </div>
+</body>
+</html>

@@ -1,0 +1,183 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Prototipo Fase 1 - Design Thinking (Wireframe 3 Pantallas)</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #2c2c2c;
+            color: #1f2937;
+            padding: 24px;
+        }
+        .canvas-header {
+            color: #ffffff;
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 18px;
+            padding-bottom: 12px;
+            border-bottom: 1px solid #444;
+        }
+        .canvas-header h1 { font-size: 1.15rem; font-weight: 600; }
+        .badge-figma {
+            background: #0d99ff;
+            color: #fff;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 0.82rem;
+            font-weight: 700;
+        }
+        .board {
+            background: #e5e5e5;
+            border-radius: 12px;
+            padding: 28px;
+            display: grid;
+            grid-template-columns: 1fr 48px 1fr 48px 1fr;
+            align-items: start;
+            gap: 8px;
+        }
+        .frame {
+            background: #ffffff;
+            border: 2px solid #9ca3af;
+            border-radius: 10px;
+            padding: 16px;
+            box-shadow: 0 4px 12px rgba(0,0,0,0.08);
+        }
+        .frame-label {
+            font-size: 0.78rem;
+            font-weight: 700;
+            color: #0d99ff;
+            margin-bottom: 8px;
+            text-transform: uppercase;
+        }
+        .wf-box {
+            border: 2px solid #cbd5e1;
+            background: #f8fafc;
+            border-radius: 6px;
+            padding: 10px;
+            margin-bottom: 10px;
+            font-size: 0.88rem;
+        }
+        .wf-title {
+            background: #155e8a;
+            color: #fff;
+            padding: 8px 10px;
+            border-radius: 6px;
+            font-weight: 700;
+            margin-bottom: 10px;
+            font-size: 0.92rem;
+        }
+        .wf-btn {
+            background: #d1e7f5;
+            border: 2px solid #155e8a;
+            color: #0d3f5e;
+            text-align: center;
+            padding: 8px;
+            border-radius: 6px;
+            font-weight: 700;
+            font-size: 0.85rem;
+            margin-top: 6px;
+        }
+        .wf-big-num {
+            font-size: 2rem;
+            font-weight: 900;
+            text-align: center;
+            color: #155e8a;
+            padding: 8px;
+            border: 2px dashed #155e8a;
+            border-radius: 6px;
+            margin: 8px 0;
+        }
+        .arrow {
+            text-align: center;
+            padding-top: 150px;
+            font-size: 1.6rem;
+            font-weight: 800;
+            color: #0d99ff;
+        }
+        .nota-ajuste {
+            margin-top: 10px;
+            background: #fef3c7;
+            border-left: 4px solid #d97706;
+            padding: 8px 10px;
+            font-size: 0.8rem;
+            color: #78350f;
+        }
+    </style>
+</head>
+<body>
+    <div class="canvas-header">
+        <h1>Figma Prototype — Flujo Navegable: Sistema de Turnos Clínica Universitaria (Fase 1)</h1>
+        <span class="badge-figma">Prototipo Validado (3 Pantallas)</span>
+    </div>
+
+    <div class="board">
+        <!-- Pantalla 1 -->
+        <div class="frame">
+            <div class="frame-label">Pantalla 1 / Toma de Turno</div>
+            <div class="wf-title">Solicitar Turno (Letras Grandes)</div>
+            <div class="wf-box"><strong>1. Escoja área:</strong><br>[ Medicina ] [ Odontología ]<br>[ Enfermería ] [ Prioritario ]</div>
+            <div class="wf-box"><strong>2. Cédula:</strong> [ 1718452310 ]</div>
+            <div class="wf-box"><strong>3. Nombre:</strong> [ Rosa Quishpe ]</div>
+            <div class="wf-box">[x] Adulto mayor / Preferencial</div>
+            <div class="wf-btn">GENERAR TURNO</div>
+            <div class="wf-big-num">M-004<br><span style="font-size:0.78rem; font-weight:600;">3 personas antes (~28 min)</span></div>
+            <div class="nota-ajuste">
+                <strong>Ajuste tras testeo:</strong> Se agrandaron botones y texto (18px+) para facilitar lectura a adultos mayores.
+            </div>
+        </div>
+
+        <div class="arrow">➔</div>
+
+        <!-- Pantalla 2 -->
+        <div class="frame">
+            <div class="frame-label">Pantalla 2 / Sala de Espera</div>
+            <div class="wf-title">Monitor de Sala en Tiempo Real</div>
+            <div class="wf-big-num" style="background:#155e8a; color:#fff; border-style:solid;">
+                TURNO: M-001<br>
+                <span style="font-size:0.9rem; font-weight:600;">Consultorio 1 - Rosa Quishpe</span>
+            </div>
+            <div class="wf-box">
+                <strong>Próximos en Cola:</strong><br>
+                1. P-003 (Prioridad) - 7 min<br>
+                2. O-002 (Normal) - 14 min<br>
+                3. M-004 (Normal) - 21 min
+            </div>
+            <div class="wf-box">
+                <strong>Últimos llamados:</strong><br>
+                M-001 ➔ Consultorio 1
+            </div>
+            <div class="nota-ajuste">
+                <strong>Ajuste tras testeo:</strong> Se añadió contador exacto de personas delante y tiempo estimado por solicitud estudiantil.
+            </div>
+        </div>
+
+        <div class="arrow">➔</div>
+
+        <!-- Pantalla 3 -->
+        <div class="frame">
+            <div class="frame-label">Pantalla 3 / Vista Recepcionista</div>
+            <div class="wf-title">Panel de Control de Recepción</div>
+            <div class="wf-box">
+                <strong>Consultorio:</strong> [ Consultorio 1 v ]
+                <div class="wf-btn" style="background:#dcfce7; border-color:#1e7e4f; color:#1e7e4f;">LLAMAR SIGUIENTE</div>
+            </div>
+            <div class="wf-box">
+                <strong>Registro rápido (sin fila):</strong><br>
+                Cédula + Nombre + Área<br>
+                <small style="color:#b83232;">* Valida si cédula ya tiene turno</small>
+            </div>
+            <div class="wf-box">
+                <strong>Cola Activa:</strong><br>
+                P-003 | M-004 | E-005 [Finalizar]
+            </div>
+            <div class="nota-ajuste">
+                <strong>Ajuste tras testeo:</strong> Se incluyó bloqueo de cédula repetida y llamado en un solo clic para agilizar recepción.
+            </div>
+        </div>
+    </div>
+</body>
+</html>

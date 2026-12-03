@@ -1,0 +1,152 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Fase 2 (Hito 1) - Diagrama ER y Estructura GitHub</title>
+    <style>
+        * { box-sizing: border-box; margin: 0; padding: 0; }
+        body {
+            font-family: "Segoe UI", Tahoma, sans-serif;
+            background: #f8fafc;
+            color: #1f2937;
+            padding: 24px;
+        }
+        h1 { font-size: 1.25rem; color: #0d3f5e; margin-bottom: 16px; }
+        .layout {
+            display: grid;
+            grid-template-columns: 2fr 1fr;
+            gap: 20px;
+            align-items: start;
+        }
+        .panel {
+            background: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-radius: 10px;
+            padding: 18px;
+        }
+        .panel h2 { font-size: 1rem; color: #155e8a; margin-bottom: 12px; }
+        .er-grid {
+            display: grid;
+            grid-template-columns: repeat(2, 1fr);
+            gap: 16px;
+        }
+        .tabla-er {
+            border: 2px solid #155e8a;
+            border-radius: 8px;
+            overflow: hidden;
+            font-size: 0.85rem;
+        }
+        .tabla-er .head {
+            background: #155e8a;
+            color: #ffffff;
+            font-weight: 700;
+            padding: 7px 10px;
+        }
+        .tabla-er ul { list-style: none; padding: 8px 10px; background: #fff; }
+        .tabla-er li { padding: 3px 0; border-bottom: 1px solid #eef2f7; }
+        .pk { color: #b7791f; font-weight: 700; }
+        .fk { color: #155e8a; font-weight: 700; }
+        .relaciones {
+            margin-top: 14px;
+            background: #e8f3fa;
+            border-radius: 8px;
+            padding: 10px 14px;
+            font-size: 0.86rem;
+        }
+        pre {
+            background: #1e293b;
+            color: #e2e8f0;
+            padding: 12px;
+            border-radius: 8px;
+            font-size: 0.8rem;
+            line-height: 1.45;
+            overflow-x: auto;
+        }
+    </style>
+</head>
+<body>
+    <h1>Hito 1 (ABP): Diagrama Entidad-Relación y Estructura del Repositorio GitHub</h1>
+    <div class="layout">
+        <div class="panel">
+            <h2>Modelo Entidad-Relación (Base de Datos Relacional)</h2>
+            <div class="er-grid">
+                <div class="tabla-er">
+                    <div class="head">PACIENTE</div>
+                    <ul>
+                        <li><span class="pk">PK</span> id_paciente (INT)</li>
+                        <li>cedula (VARCHAR(10) UNIQUE)</li>
+                        <li>nombre_completo (VARCHAR(120))</li>
+                        <li>es_prioritario (BOOLEAN)</li>
+                        <li>telefono (VARCHAR(15))</li>
+                    </ul>
+                </div>
+
+                <div class="tabla-er">
+                    <div class="head">TURNO</div>
+                    <ul>
+                        <li><span class="pk">PK</span> id_turno (INT)</li>
+                        <li>codigo_turno (VARCHAR(10))</li>
+                        <li><span class="fk">FK</span> id_paciente (INT)</li>
+                        <li><span class="fk">FK</span> id_consultorio (INT NULL)</li>
+                        <li>area_medica (VARCHAR(50))</li>
+                        <li>estado (ENUM: EN_ESPERA, LLAMADO, ATENDIDO)</li>
+                        <li>creado_en (TIMESTAMP)</li>
+                    </ul>
+                </div>
+
+                <div class="tabla-er">
+                    <div class="head">CONSULTORIO</div>
+                    <ul>
+                        <li><span class="pk">PK</span> id_consultorio (INT)</li>
+                        <li>nombre (VARCHAR(40))</li>
+                        <li>especialidad (VARCHAR(50))</li>
+                        <li>activo (BOOLEAN)</li>
+                    </ul>
+                </div>
+
+                <div class="tabla-er">
+                    <div class="head">RECEPCIONISTA</div>
+                    <ul>
+                        <li><span class="pk">PK</span> id_recepcionista (INT)</li>
+                        <li>nombre (VARCHAR(100))</li>
+                        <li>usuario (VARCHAR(40) UNIQUE)</li>
+                        <li>ventanilla (INT)</li>
+                    </ul>
+                </div>
+            </div>
+
+            <div class="relaciones">
+                <strong>Cardinalidades principales:</strong><br>
+                • Un <strong>PACIENTE</strong> puede generar muchos <strong>TURNOS</strong> (1:N).<br>
+                • Un <strong>CONSULTORIO</strong> atiende muchos <strong>TURNOS</strong> durante la jornada (1:N).<br>
+                • Un <strong>RECEPCIONISTA</strong> gestiona y llama múltiples <strong>TURNOS</strong> (1:N).<br>
+                • <strong>Índice recomendado (Fase 3):</strong> crear un índice en el campo <code>estado</code> de la tabla <code>TURNO</code>.
+            </div>
+        </div>
+
+        <div class="panel">
+            <h2>Repositorio GitHub y Ramas</h2>
+            <pre>sistema_turnos_clinica/
+├── index.html
+├── toma-turno.html
+├── pantalla-espera.html
+├── recepcionista.html
+├── abpr-pruebas.html
+├── estilos.css
+├── app.js
+└── docs/
+    ├── prototipo_figma.html
+    └── diagrama_er.html
+
+Ramas Git utilizadas:
+* main (versión estable)
+* develop (integración)
+* feature/toma-turno
+* feature/pantalla-espera
+* feature/recepcionista
+* hotfix/abpr-concurrencia</pre>
+        </div>
+    </div>
+</body>
+</html>
