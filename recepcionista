@@ -1,0 +1,197 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recepción | Clínica Universitaria</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="barra-superior">
+        <a href="index.html" class="marca-clinica">
+            <div class="marca-icono">+</div>
+            <div>
+                <h1>Clínica Universitaria</h1>
+                <div class="subtitulo">Gestión de turnos</div>
+            </div>
+        </a>
+        <nav class="menu-navegacion">
+            <a href="toma-turno.html">Tomar turno <small>Pacientes</small></a>
+            <a href="pantalla-espera.html">Sala de espera <small>Pantalla pública</small></a>
+            <a href="recepcionista.html" class="activo">Recepción <small>Personal</small></a>
+            <a href="abpr-pruebas.html">Pruebas ABPr <small>Fase 3</small></a>
+            <span class="badge-accesible">Diseño accesible</span>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <div>
+                <div class="eyebrow">PANEL DEL PERSONAL</div>
+                <h2 class="titulo-grande">Control de Recepción</h2>
+                <p class="descripcion-pagina">Llama al siguiente turno de forma ordenada o registra pacientes en ventanilla.</p>
+            </div>
+            <button type="button" id="btnReiniciarDemo" class="btn btn-secundario">Restaurar datos demo</button>
+        </div>
+
+        <div id="avisoRecepcion" class="mensaje-estado"></div>
+
+        <div class="grilla-2">
+            <!-- Control de llamado -->
+            <section class="tarjeta">
+                <h2>Llamar siguiente paciente</h2>
+                <p class="texto-ayuda">
+                    Selecciona el consultorio disponible y presiona el botón para asignar al siguiente
+                    en fila respetando la prioridad.
+                </p>
+
+                <div class="campo-formulario">
+                    <label for="selectConsultorio">Consultorio que solicita paciente</label>
+                    <select id="selectConsultorio">
+                        <option value="Consultorio 1">Consultorio 1 - Medicina General</option>
+                        <option value="Consultorio 2">Consultorio 2 - Medicina General</option>
+                        <option value="Consultorio 3">Consultorio 3 - Odontología</option>
+                        <option value="Consultorio 4">Consultorio 4 - Enfermería</option>
+                    </select>
+                </div>
+
+                <button type="button" id="btnLlamarSiguiente" class="btn btn-verde btn-grande">
+                    Llamar siguiente turno
+                </button>
+            </section>
+
+            <!-- Registro rápido -->
+            <section class="tarjeta">
+                <h2>Registro rápido en ventanilla</h2>
+                <p class="texto-ayuda">
+                    Para pacientes que solicitan ayuda directa (impide duplicar cédulas activas).
+                </p>
+                <form id="formRecepcion">
+                    <div class="grilla-2" style="gap:10px;">
+                        <div class="campo-formulario">
+                            <label for="recCedula">Cédula</label>
+                            <input type="text" id="recCedula" placeholder="17XXXXXXXX" maxlength="10" required>
+                        </div>
+                        <div class="campo-formulario">
+                            <label for="recArea">Área</label>
+                            <select id="recArea">
+                                <option value="Medicina General">Medicina General</option>
+                                <option value="Odontología">Odontología</option>
+                                <option value="Enfermería">Enfermería</option>
+                                <option value="Atención Prioritaria">Atención Prioritaria</option>
+                            </select>
+                        </div>
+                    </div>
+                    <div class="campo-formulario">
+                        <label for="recNombre">Nombre completo</label>
+                        <input type="text" id="recNombre" placeholder="Nombre y apellido del paciente" required>
+                    </div>
+                    <button type="submit" class="btn btn-primario btn-grande">Registrar y asignar turno</button>
+                </form>
+            </section>
+        </div>
+
+        <section class="tarjeta">
+            <h2>Turnos activos en la clínica</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Turno</th>
+                        <th>Cédula</th>
+                        <th>Paciente</th>
+                        <th>Área</th>
+                        <th>Hora</th>
+                        <th>Estado</th>
+                        <th>Acción</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaRecepcion"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        function mostrarAviso(texto, esError) {
+            const box = document.getElementById("avisoRecepcion");
+            box.className = "mensaje-estado visible " + (esError ? "mensaje-error" : "mensaje-ok");
+            box.textContent = texto;
+        }
+
+        function cargarTablaRecepcion() {
+            const turnos = obtenerTurnos();
+            const tbody = document.getElementById("tablaRecepcion");
+            tbody.innerHTML = "";
+
+            const activos = turnos.filter(function (t) { return t.estado !== "ATENDIDO"; });
+
+            activos.forEach(function (t) {
+                const tr = document.createElement("tr");
+                let badge = "<span class='badge badge-espera'>En espera</span>";
+                let accion = "<span style='color:#8293a3;'>En fila</span>";
+
+                if (t.estado === "LLAMADO") {
+                    badge = "<span class='badge badge-llamado'>" + t.consultorio + "</span>";
+                    accion = "<button class='btn btn-secundario' style='padding:6px 12px; font-size:0.86rem;' onclick='marcarAtendido(" + t.id + ")'>Finalizar</button>";
+                }
+
+                tr.innerHTML =
+                    "<td><strong>" + t.codigo + "</strong></td>" +
+                    "<td>" + t.cedula + "</td>" +
+                    "<td>" + t.nombre + (t.prioridad ? " <span class='badge badge-prioridad'>Preferencial</span>" : "") + "</td>" +
+                    "<td>" + t.area + "</td>" +
+                    "<td>" + t.horaRegistro + "</td>" +
+                    "<td>" + badge + "</td>" +
+                    "<td>" + accion + "</td>";
+                tbody.appendChild(tr);
+            });
+        }
+
+        function marcarAtendido(id) {
+            finalizarTurno(id);
+            mostrarAviso("Atención finalizada correctamente.", false);
+            cargarTablaRecepcion();
+        }
+
+        document.getElementById("btnLlamarSiguiente").addEventListener("click", function () {
+            const consultorio = document.getElementById("selectConsultorio").value;
+            const res = llamarSiguienteTurno(consultorio);
+            if (!res.ok) {
+                mostrarAviso(res.mensaje, true);
+                return;
+            }
+            mostrarAviso("Se llamó al turno " + res.turno.codigo + " (" + res.turno.nombre + ") hacia " + consultorio + ".", false);
+            cargarTablaRecepcion();
+        });
+
+        document.getElementById("btnReiniciarDemo").addEventListener("click", function () {
+            reiniciarDemo();
+            mostrarAviso("Datos iniciales restaurados.", false);
+            cargarTablaRecepcion();
+        });
+
+        document.getElementById("formRecepcion").addEventListener("submit", function (e) {
+            e.preventDefault();
+            const cedula = document.getElementById("recCedula").value;
+            const nombre = document.getElementById("recNombre").value;
+            const area = document.getElementById("recArea").value;
+            const res = registrarNuevoTurno(cedula, nombre, area, area === "Atención Prioritaria");
+
+            if (!res.ok) {
+                mostrarAviso(res.mensaje, true);
+                return;
+            }
+            mostrarAviso("Turno " + res.turno.codigo + " asignado a " + res.turno.nombre + ".", false);
+            document.getElementById("formRecepcion").reset();
+            cargarTablaRecepcion();
+        });
+
+        cargarTablaRecepcion();
+        suscribirCambios(cargarTablaRecepcion);
+
+        if (new URLSearchParams(window.location.search).get("demo") === "llamado") {
+            mostrarAviso("Se llamó al turno P-003 (Segundo Manuel Tipán) hacia Consultorio 1.", false);
+        }
+    </script>
+</body>
+</html>
