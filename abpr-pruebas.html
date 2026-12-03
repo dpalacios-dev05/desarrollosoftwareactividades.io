@@ -1,0 +1,203 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Pruebas ABPr: Crisis y Corrección | Clínica Universitaria</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="barra-superior">
+        <a href="index.html" class="marca-clinica">
+            <div class="marca-icono">+</div>
+            <div>
+                <h1>Clínica Universitaria</h1>
+                <div class="subtitulo">Gestión de turnos</div>
+            </div>
+        </a>
+        <nav class="menu-navegacion">
+            <a href="toma-turno.html">Tomar turno <small>Pacientes</small></a>
+            <a href="pantalla-espera.html">Sala de espera <small>Pantalla pública</small></a>
+            <a href="recepcionista.html">Recepción <small>Personal</small></a>
+            <a href="abpr-pruebas.html" class="activo">Pruebas ABPr <small>Fase 3</small></a>
+            <span class="badge-accesible">Diseño accesible</span>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <div>
+                <div class="eyebrow">FASE 3 — ABPr</div>
+                <h2 class="titulo-grande">Diagnóstico y Solución de Fallos</h2>
+                <p class="descripcion-pagina">Simulación de turno duplicado (08:00 AM) y lentitud con más de 500 registros.</p>
+            </div>
+        </div>
+        <section class="tarjeta">
+            <h2>Pruebas de Concurrencia y Rendimiento</h2>
+            <p class="texto-ayuda">
+                Esta pantalla permite comprobar los dos fallos reportados en hora pico y ver cómo
+                se corrigen usando bloqueo de registro, un índice en estado y límite de 10 filas.
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <button id="btnSimularFallo" class="btn btn-rojo">1. Probar Escenario CON FALLO</button>
+                <button id="btnSimularSolucion" class="btn btn-verde">2. Probar Escenario CORREGIDO</button>
+            </div>
+        </section>
+
+        <div class="grilla-2">
+            <section class="tarjeta">
+                <h2>Problema 1: Turno Duplicado</h2>
+                <p class="texto-ayuda">
+                    Dos recepcionistas presionan "Llamar siguiente" al mismo tiempo para el
+                    Consultorio 1 y el Consultorio 2.
+                </p>
+                <div id="resultadoCarrera" style="background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #d1dce5;">
+                    Presione un botón arriba para ejecutar la prueba.
+                </div>
+            </section>
+
+            <section class="tarjeta">
+                <h2>Problema 2: Lentitud con 600 Registros</h2>
+                <p class="texto-ayuda">
+                    Comparación entre mostrar todos los 600 registros de golpe o filtrar con
+                    límite de los 10 próximos turnos.
+                </p>
+                <div id="resultadoRendimiento" style="background:#f8fafc; padding:16px; border-radius:8px; border:1px solid #d1dce5;">
+                    Presione un botón arriba para medir el tiempo de carga.
+                </div>
+            </section>
+        </div>
+
+        <section class="tarjeta">
+            <h2>Vista previa de registros mostrados</h2>
+            <table>
+                <thead>
+                    <tr>
+                        <th>Código</th>
+                        <th>Paciente</th>
+                        <th>Estado</th>
+                        <th>Consulta aplicada</th>
+                    </tr>
+                </thead>
+                <tbody id="tablaPruebaAbpr"></tbody>
+            </table>
+        </section>
+    </main>
+
+    <script>
+        // Crea 600 turnos de prueba para simular la clínica llena
+        function generarRegistrosPrueba(cantidad) {
+            const lista = [];
+            for (let i = 1; i <= cantidad; i++) {
+                lista.push({
+                    id: i,
+                    codigo: "M-" + String(i).padStart(3, "0"),
+                    nombre: "Paciente Prueba #" + i,
+                    estado: "EN_ESPERA"
+                });
+            }
+            return lista;
+        }
+
+        // Versión CON FALLO: dos recepcionistas leen el primer turno antes de actualizarlo
+        function probarSinBloqueo() {
+            const baseDatos = generarRegistrosPrueba(600);
+            const lecturaRecep1 = baseDatos[0]; // Lee M-001
+            const lecturaRecep2 = baseDatos[0]; // Lee el mismo M-001
+
+            lecturaRecep1.estado = "LLAMADO";
+            lecturaRecep1.consultorio = "Consultorio 1";
+            lecturaRecep2.estado = "LLAMADO";
+            lecturaRecep2.consultorio = "Consultorio 2";
+
+            document.getElementById("resultadoCarrera").innerHTML =
+                "<div style='color:#b83232; font-weight:700;'>FALLO DETECTADO: Paciente duplicado</div>" +
+                "<p style='margin-top:8px;'>Recepcionista A asignó a <strong>" + lecturaRecep1.codigo + "</strong> al Consultorio 1.<br>" +
+                "Recepcionista B asignó al MISMO paciente <strong>" + lecturaRecep2.codigo + "</strong> al Consultorio 2.</p>";
+
+            // Carga lenta: dibuja las 600 filas completas en la tabla
+            const inicio = new Date().getTime();
+            const tbody = document.getElementById("tablaPruebaAbpr");
+            let filasHtml = "";
+            for (let i = 0; i < baseDatos.length; i++) {
+                filasHtml += "<tr><td>" + baseDatos[i].codigo + "</td><td>" + baseDatos[i].nombre +
+                    "</td><td>" + baseDatos[i].estado + "</td><td>Sin índice ni límite (600 filas)</td></tr>";
+            }
+            tbody.innerHTML = filasHtml;
+            const fin = new Date().getTime();
+            const ms = fin - inicio;
+
+            document.getElementById("resultadoRendimiento").innerHTML =
+                "<div style='color:#b83232; font-weight:700;'>CARGA LENTA DETECTADA</div>" +
+                "<p style='margin-top:8px;'>Se cargaron y dibujaron <strong>600 filas completas</strong> sin paginación.<br>" +
+                "Tiempo en navegador: <strong>" + ms + " ms</strong> (en servidor sin índice tardaba ~8 segundos).</p>";
+        }
+
+        // Versión CORREGIDA: simula bloqueo de fila (transacción) y consulta con LIMIT 10
+        let bloqueoActivo = false;
+
+        function llamarConBloqueo(baseDatos, consultorio) {
+            if (bloqueoActivo) {
+                return null;
+            }
+            bloqueoActivo = true;
+
+            // Busca el primer turno que todavía esté EN_ESPERA
+            let elegido = null;
+            for (let i = 0; i < baseDatos.length; i++) {
+                if (baseDatos[i].estado === "EN_ESPERA") {
+                    baseDatos[i].estado = "LLAMADO";
+                    baseDatos[i].consultorio = consultorio;
+                    elegido = baseDatos[i];
+                    break;
+                }
+            }
+
+            bloqueoActivo = false;
+            return elegido;
+        }
+
+        function probarConSolucion() {
+            const baseDatos = generarRegistrosPrueba(600);
+
+            const turnoC1 = llamarConBloqueo(baseDatos, "Consultorio 1");
+            const turnoC2 = llamarConBloqueo(baseDatos, "Consultorio 2");
+
+            document.getElementById("resultadoCarrera").innerHTML =
+                "<div style='color:#1e7e4f; font-weight:700;'>CORRECTO: Bloqueo de turno aplicado</div>" +
+                "<p style='margin-top:8px;'>Consultorio 1 llamó a <strong>" + turnoC1.codigo + "</strong> (" + turnoC1.nombre + ").<br>" +
+                "Consultorio 2 llamó a <strong>" + turnoC2.codigo + "</strong> (" + turnoC2.nombre + "). Cero duplicados.</p>";
+
+            // Consulta optimizada: solo toma los primeros 10 en espera (LIMIT 10)
+            const inicio = new Date().getTime();
+            const siguientes10 = baseDatos.filter(function (t) {
+                return t.estado === "EN_ESPERA";
+            }).slice(0, 10);
+
+            let filasHtml = "";
+            for (let i = 0; i < siguientes10.length; i++) {
+                filasHtml += "<tr><td>" + siguientes10[i].codigo + "</td><td>" + siguientes10[i].nombre +
+                    "</td><td><span class='badge badge-espera'>EN_ESPERA</span></td><td>Con índice + LIMIT 10</td></tr>";
+            }
+            document.getElementById("tablaPruebaAbpr").innerHTML = filasHtml;
+            const fin = new Date().getTime();
+            const ms = fin - inicio;
+
+            document.getElementById("resultadoRendimiento").innerHTML =
+                "<div style='color:#1e7e4f; font-weight:700;'>TIEMPO DE RESPUESTA MEJORADO</div>" +
+                "<p style='margin-top:8px;'>Consulta filtrada con índice en estado y límite de <strong>10 filas</strong>.<br>" +
+                "Tiempo en navegador: <strong>" + ms + " ms</strong> (carga instantánea en pantalla).</p>";
+        }
+
+        document.getElementById("btnSimularFallo").addEventListener("click", probarSinBloqueo);
+        document.getElementById("btnSimularSolucion").addEventListener("click", probarConSolucion);
+
+        const paramsUrl = new URLSearchParams(window.location.search);
+        if (paramsUrl.get("modo") === "fallo") {
+            probarSinBloqueo();
+        } else if (paramsUrl.get("modo") === "solucion") {
+            probarConSolucion();
+        }
+    </script>
+</body>
+</html>

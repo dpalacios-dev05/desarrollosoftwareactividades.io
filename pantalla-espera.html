@@ -1,0 +1,160 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Sala de Espera | Clínica Universitaria</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="barra-superior">
+        <a href="index.html" class="marca-clinica">
+            <div class="marca-icono">+</div>
+            <div>
+                <h1>Clínica Universitaria</h1>
+                <div class="subtitulo">Gestión de turnos</div>
+            </div>
+        </a>
+        <nav class="menu-navegacion">
+            <a href="toma-turno.html">Tomar turno <small>Pacientes</small></a>
+            <a href="pantalla-espera.html" class="activo">Sala de espera <small>Pantalla pública</small></a>
+            <a href="recepcionista.html">Recepción <small>Personal</small></a>
+            <a href="abpr-pruebas.html">Pruebas ABPr <small>Fase 3</small></a>
+            <span class="badge-accesible">Diseño accesible</span>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <div>
+                <div class="eyebrow">SALA DE ESPERA</div>
+                <h2 class="titulo-grande">Turnos en atención</h2>
+            </div>
+            <div style="text-align:right;">
+                <div style="font-size:0.84rem; color:#607284;" id="fechaActual">Martes, 1 de Diciembre</div>
+                <div style="font-size:1.3rem; font-weight:800; color:#162a3d;" id="horaActual">06:51 P. M.</div>
+            </div>
+        </div>
+
+        <!-- Banner azul principal estilo Figma -->
+        <section class="turno-actual-banner">
+            <div class="banner-bloque-codigo">
+                <div class="banner-campana">🔔</div>
+                <div>
+                    <div class="etiqueta-banner">AHORA EN ATENCIÓN</div>
+                    <div class="codigo-gigante" id="actualCodigo">M-001</div>
+                </div>
+            </div>
+
+            <div style="border-left:1px solid rgba(255,255,255,0.22); padding-left:24px;">
+                <div class="etiqueta-banner">PACIENTE</div>
+                <div class="info-paciente" id="actualPaciente">Daniela Gómez</div>
+            </div>
+
+            <div>
+                <div class="etiqueta-banner">DIRÍGETE A</div>
+                <div class="pill-consultorio-blanco" id="actualConsultorio">Consultorio 2</div>
+            </div>
+        </section>
+
+        <div class="grilla-principal" style="grid-template-columns: 1.35fr 1fr;">
+            <!-- Columna izquierda: próximos turnos -->
+            <section class="tarjeta">
+                <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:12px;">
+                    <div>
+                        <h2>Próximos turnos</h2>
+                        <p class="texto-ayuda" style="margin-bottom:0;">Orden actual de atención</p>
+                    </div>
+                    <span class="badge badge-espera" id="contadorCola">5 en espera</span>
+                </div>
+                <div id="listaProximos"></div>
+            </section>
+
+            <!-- Columna derecha: últimos llamados -->
+            <section class="tarjeta">
+                <h2>Últimos llamados</h2>
+                <p class="texto-ayuda">Turnos actualmente en consulta</p>
+                <div id="listaLlamados"></div>
+
+                <div class="caja-accesible-verde">
+                    <strong>Atención accesible</strong><br>
+                    Si necesitas ayuda para leer la pantalla o ubicarte, acércate a recepción.
+                </div>
+            </section>
+        </div>
+    </main>
+
+    <script src="app.js"></script>
+    <script>
+        function actualizarReloj() {
+            const ahora = new Date();
+            const textoHora = ahora.toLocaleTimeString("es-EC", { hour: "2-digit", minute: "2-digit" });
+            document.getElementById("horaActual").textContent = textoHora;
+        }
+
+        function renderizarPantallaEspera() {
+            const todos = obtenerTurnos();
+            const llamados = todos.filter(function (t) { return t.estado === "LLAMADO"; });
+            const cola = obtenerColaEnEspera();
+
+            // Mostrar arriba el turno llamado principal
+            if (llamados.length > 0) {
+                const ultimo = llamados[0];
+                document.getElementById("actualCodigo").textContent = ultimo.codigo;
+                document.getElementById("actualPaciente").textContent = ultimo.nombre;
+                document.getElementById("actualConsultorio").textContent = ultimo.consultorio;
+            }
+
+            // Mostrar máximo los 10 próximos turnos (optimización Fase 3)
+            document.getElementById("contadorCola").textContent = cola.length + " en espera";
+            const contenedorCola = document.getElementById("listaProximos");
+            contenedorCola.innerHTML = "";
+
+            if (cola.length === 0) {
+                contenedorCola.innerHTML = "<p class='texto-ayuda'>No hay turnos en espera.</p>";
+            } else {
+                const primerosDiez = cola.slice(0, 10);
+                for (let i = 0; i < primerosDiez.length; i++) {
+                    const t = primerosDiez[i];
+                    const minutos = (i + 1) * 4;
+                    const etiquetaPrio = t.prioridad ? " <span class='badge badge-prioridad'>Preferencial</span>" : "";
+
+                    contenedorCola.innerHTML +=
+                        "<div class='fila-espera'>" +
+                            "<div class='fila-espera-izq'>" +
+                                "<span class='indice-cola'>" + (i + 1) + "</span>" +
+                                "<span class='codigo-cola'>" + t.codigo + "</span>" +
+                                "<span>" + t.area + etiquetaPrio + "</span>" +
+                            "</div>" +
+                            "<span style='color:#607284; font-size:0.9rem;'>⏱ " + minutos + " min</span>" +
+                        "</div>";
+                }
+            }
+
+            // Últimos llamados en consulta
+            const contenedorLlamados = document.getElementById("listaLlamados");
+            contenedorLlamados.innerHTML = "";
+            const recientes = llamados.slice(0, 4);
+
+            for (let j = 0; j < recientes.length; j++) {
+                const l = recientes[j];
+                contenedorLlamados.innerHTML +=
+                    "<div class='fila-espera'>" +
+                        "<div>" +
+                            "<div class='codigo-cola'>" + l.codigo + "</div>" +
+                            "<div style='font-size:0.86rem; color:#607284;'>" + l.nombre + "</div>" +
+                        "</div>" +
+                        "<div style='text-align:right;'>" +
+                            "<strong style='font-size:0.92rem;'>" + l.consultorio + "</strong>" +
+                            "<div style='font-size:0.78rem; color:#1e7e4f;'>● En atención</div>" +
+                        "</div>" +
+                    "</div>";
+            }
+        }
+
+        actualizarReloj();
+        renderizarPantallaEspera();
+        suscribirCambios(renderizarPantallaEspera);
+    </script>
+</body>
+</html>

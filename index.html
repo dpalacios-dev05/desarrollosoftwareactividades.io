@@ -1,0 +1,83 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Inicio | Clínica Universitaria - Gestión de Turnos</title>
+    <link rel="stylesheet" href="estilos.css">
+</head>
+<body>
+    <header class="barra-superior">
+        <a href="index.html" class="marca-clinica">
+            <div class="marca-icono">+</div>
+            <div>
+                <h1>Clínica Universitaria</h1>
+                <div class="subtitulo">Gestión de turnos</div>
+            </div>
+        </a>
+        <nav class="menu-navegacion">
+            <a href="toma-turno.html">Tomar turno <small>Pacientes</small></a>
+            <a href="pantalla-espera.html">Sala de espera <small>Pantalla pública</small></a>
+            <a href="recepcionista.html">Recepción <small>Personal</small></a>
+            <a href="abpr-pruebas.html">Pruebas ABPr <small>Fase 3</small></a>
+            <span class="badge-accesible">Diseño accesible</span>
+        </nav>
+    </header>
+
+    <main class="contenedor">
+        <div class="encabezado-pagina">
+            <div>
+                <div class="eyebrow">PORTAL DEL SISTEMA</div>
+                <h2 class="titulo-grande">Bienvenido al Sistema de Turnos</h2>
+                <p class="descripcion-pagina">Seleccione una vista para probar el flujo completo diseñado en Figma.</p>
+            </div>
+            <span class="pill-disponible"><span class="punto-verde"></span> Servicio disponible</span>
+        </div>
+
+        <div class="grilla-3">
+            <section class="tarjeta" style="margin-bottom:0;">
+                <h2>1. Tomar turno</h2>
+                <p class="texto-ayuda">
+                    Pantalla para pacientes con botones amplios, opción preferencial para adultos mayores
+                    y cálculo de tiempo estimado.
+                </p>
+                <a href="toma-turno.html" class="btn btn-primario btn-grande">Abrir Toma de Turno</a>
+            </section>
+
+            <section class="tarjeta" style="margin-bottom:0;">
+                <h2>2. Sala de espera</h2>
+                <p class="texto-ayuda">
+                    Pantalla pública para el televisor de sala con el turno en atención en grande, próximos
+                    turnos ordenados y últimos llamados.
+                </p>
+                <a href="pantalla-espera.html" class="btn btn-verde btn-grande">Abrir Sala de Espera</a>
+            </section>
+
+            <section class="tarjeta" style="margin-bottom:0;">
+                <h2>3. Recepción</h2>
+                <p class="texto-ayuda">
+                    Panel del personal para llamar al siguiente paciente según consultorio, evitar cédulas
+                    repetidas y finalizar atenciones.
+                </p>
+                <a href="recepcionista.html" class="btn btn-secundario btn-grande">Abrir Recepción</a>
+            </section>
+        </div>
+
+        <section class="tarjeta" style="margin-top:22px;">
+            <h2>Módulos de Apoyo y Pruebas (Fases 1, 2 y 3)</h2>
+            <p class="texto-ayuda">
+                Accesos directos al esquema Entidad-Relación de la base de datos y al laboratorio de pruebas
+                de concurrencia y rendimiento de la Fase 3 (ABPr).
+            </p>
+            <div style="display:flex; gap:12px; flex-wrap:wrap;">
+                <a href="docs/diagrama_er.html" class="btn btn-secundario">Diagrama ER y Ramas GitHub</a>
+                <a href="abpr-pruebas.html" class="btn btn-primario">Pruebas ABPr (Fallo vs. Solución)</a>
+            </div>
+        </section>
+    </main>
+
+    <footer class="pie-pagina">
+        Universidad Central del Ecuador — Pedagogía de las Ciencias Experimentales Informática (Quinto "B")
+    </footer>
+</body>
+</html>

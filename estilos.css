@@ -1,0 +1,629 @@
+/* ==========================================================================
+   Estilos del Sistema de Gestión de Turnos - Clínica Universitaria (v3)
+   Equipo: David Palacios, Dayana Ushiña, Gabriela Zambrano (5to "B")
+   Diseño limpio y accesible basado en el prototipo de Figma.
+   ========================================================================== */
+
+:root {
+    --azul-principal: #155e8a;
+    --azul-oscuro: #0f3554;
+    --azul-suave: #edf6fb;
+    --verde-ok: #1e7e4f;
+    --verde-suave: #e9f7ef;
+    --rojo-alerta: #b83232;
+    --rojo-suave: #fdeaea;
+    --fondo-pagina: #f5f8fa;
+    --texto-oscuro: #162a3d;
+    --texto-suave: #607284;
+    --borde-suave: #dde6ee;
+}
+
+* {
+    box-sizing: border-box;
+    margin: 0;
+    padding: 0;
+}
+
+body {
+    font-family: "Segoe UI", Tahoma, Geneva, Verdana, sans-serif;
+    background-color: var(--fondo-pagina);
+    color: var(--texto-oscuro);
+    line-height: 1.5;
+    min-height: 100vh;
+}
+
+/* Barra superior blanca estilo prototipo Figma */
+.barra-superior {
+    background-color: #ffffff;
+    border-bottom: 1px solid var(--borde-suave);
+    padding: 0 32px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 16px;
+}
+
+.marca-clinica {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 12px 0;
+    text-decoration: none;
+    color: var(--texto-oscuro);
+}
+
+.marca-icono {
+    width: 42px;
+    height: 42px;
+    background-color: var(--azul-principal);
+    border-radius: 10px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-size: 1.35rem;
+    font-weight: 700;
+}
+
+.marca-clinica h1 {
+    font-size: 1.1rem;
+    font-weight: 700;
+    line-height: 1.2;
+}
+
+.marca-clinica .subtitulo {
+    font-size: 0.82rem;
+    color: var(--texto-suave);
+}
+
+.menu-navegacion {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    flex-wrap: wrap;
+}
+
+.menu-navegacion a {
+    text-decoration: none;
+    color: var(--texto-suave);
+    padding: 14px 16px;
+    border-bottom: 3px solid transparent;
+    font-size: 0.92rem;
+    font-weight: 600;
+    display: flex;
+    flex-direction: column;
+    transition: color 0.2s, background-color 0.2s;
+}
+
+.menu-navegacion a small {
+    font-size: 0.74rem;
+    font-weight: 400;
+    color: #8293a3;
+}
+
+.menu-navegacion a:hover {
+    color: var(--azul-principal);
+    background-color: #f8fbfd;
+}
+
+.menu-navegacion a.activo {
+    color: var(--azul-principal);
+    border-bottom-color: var(--azul-principal);
+    background-color: #f4f9fc;
+}
+
+.badge-accesible {
+    color: var(--verde-ok);
+    font-size: 0.84rem;
+    font-weight: 700;
+    padding-left: 14px;
+    border-left: 1px solid var(--borde-suave);
+}
+
+/* Contenedor principal */
+.contenedor {
+    max-width: 1140px;
+    margin: 28px auto;
+    padding: 0 24px;
+}
+
+.encabezado-pagina {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-end;
+    margin-bottom: 22px;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+.eyebrow {
+    font-size: 0.78rem;
+    font-weight: 700;
+    letter-spacing: 1px;
+    color: var(--azul-principal);
+    text-transform: uppercase;
+    margin-bottom: 4px;
+}
+
+.titulo-grande {
+    font-size: 2rem;
+    font-weight: 800;
+    color: var(--azul-oscuro);
+    line-height: 1.15;
+}
+
+.descripcion-pagina {
+    color: var(--texto-suave);
+    font-size: 0.98rem;
+    margin-top: 4px;
+}
+
+.pill-disponible {
+    background-color: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 999px;
+    padding: 7px 14px;
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--verde-ok);
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+}
+
+.punto-verde {
+    width: 9px;
+    height: 9px;
+    border-radius: 50%;
+    background-color: var(--verde-ok);
+    display: inline-block;
+}
+
+.tarjeta {
+    background-color: #ffffff;
+    border: 1px solid var(--borde-suave);
+    border-radius: 14px;
+    padding: 24px;
+    margin-bottom: 22px;
+    box-shadow: 0 2px 10px rgba(15, 53, 84, 0.04);
+}
+
+.tarjeta h2 {
+    color: var(--azul-oscuro);
+    font-size: 1.25rem;
+    margin-bottom: 6px;
+}
+
+.texto-ayuda {
+    color: var(--texto-suave);
+    font-size: 0.95rem;
+    margin-bottom: 16px;
+}
+
+.paso-cabecera {
+    display: flex;
+    align-items: flex-start;
+    gap: 12px;
+    margin-bottom: 16px;
+}
+
+.paso-numero {
+    width: 30px;
+    height: 30px;
+    border-radius: 8px;
+    background-color: var(--azul-principal);
+    color: #ffffff;
+    font-weight: 700;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    flex-shrink: 0;
+}
+
+/* Grillas simples */
+.grilla-principal {
+    display: grid;
+    grid-template-columns: 1.65fr 1fr;
+    gap: 24px;
+    align-items: start;
+}
+
+.grilla-2 {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 22px;
+}
+
+.grilla-3 {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 20px;
+}
+
+@media (max-width: 860px) {
+    .grilla-principal,
+    .grilla-2,
+    .grilla-3 {
+        grid-template-columns: 1fr;
+    }
+}
+
+/* Formularios accesibles */
+.campo-formulario {
+    margin-bottom: 16px;
+}
+
+.campo-formulario label {
+    display: block;
+    font-size: 0.95rem;
+    font-weight: 700;
+    margin-bottom: 6px;
+    color: var(--texto-oscuro);
+}
+
+.campo-formulario input,
+.campo-formulario select {
+    width: 100%;
+    padding: 12px 14px;
+    font-size: 1.05rem;
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 10px;
+    background-color: #ffffff;
+    color: var(--texto-oscuro);
+}
+
+.campo-formulario input:focus,
+.campo-formulario select:focus {
+    outline: none;
+    border-color: var(--azul-principal);
+}
+
+/* Tarjetas de selección de área médica */
+.opciones-area {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 12px;
+    margin-bottom: 24px;
+}
+
+.opcion-area-btn {
+    border: 1.5px solid var(--borde-suave);
+    background-color: #ffffff;
+    border-radius: 12px;
+    padding: 16px;
+    cursor: pointer;
+    text-align: left;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    position: relative;
+}
+
+.icono-area {
+    width: 40px;
+    height: 40px;
+    border-radius: 10px;
+    background-color: var(--azul-suave);
+    color: var(--azul-principal);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-weight: 800;
+    font-size: 1.1rem;
+    flex-shrink: 0;
+}
+
+.opcion-area-btn strong {
+    display: block;
+    font-size: 1rem;
+    color: var(--texto-oscuro);
+}
+
+.opcion-area-btn span {
+    display: block;
+    font-size: 0.85rem;
+    color: var(--texto-suave);
+}
+
+.opcion-area-btn.seleccionado {
+    border: 2px solid var(--azul-principal);
+    background-color: #f7fbfe;
+}
+
+.opcion-area-btn.seleccionado::after {
+    content: "✓";
+    position: absolute;
+    top: 10px;
+    right: 10px;
+    width: 20px;
+    height: 20px;
+    border-radius: 50%;
+    background-color: var(--azul-principal);
+    color: #ffffff;
+    font-size: 0.75rem;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+/* Casilla de atención preferencial */
+.caja-preferencial {
+    border: 1.5px solid var(--borde-suave);
+    border-radius: 12px;
+    padding: 14px 16px;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 12px;
+    margin-bottom: 18px;
+    background-color: #fbfdff;
+}
+
+.caja-preferencial-izq {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.caja-preferencial input {
+    width: 22px;
+    height: 22px;
+}
+
+/* Botones */
+.btn {
+    display: inline-block;
+    border: none;
+    border-radius: 10px;
+    padding: 13px 22px;
+    font-size: 1rem;
+    font-weight: 700;
+    cursor: pointer;
+    text-align: center;
+    text-decoration: none;
+}
+
+.btn-primario {
+    background-color: var(--azul-principal);
+    color: #ffffff;
+}
+
+.btn-verde {
+    background-color: var(--verde-ok);
+    color: #ffffff;
+}
+
+.btn-rojo {
+    background-color: var(--rojo-alerta);
+    color: #ffffff;
+}
+
+.btn-secundario {
+    background-color: #e9eff5;
+    color: var(--azul-oscuro);
+}
+
+.btn-grande {
+    width: 100%;
+    padding: 15px 24px;
+    font-size: 1.08rem;
+}
+
+/* Ticket lateral estilo Figma */
+.ticket-panel-numero {
+    background-color: var(--azul-suave);
+    border-radius: 12px;
+    padding: 22px;
+    text-align: center;
+    margin: 14px 0;
+}
+
+.ticket-numero {
+    font-size: 3.1rem;
+    font-weight: 800;
+    color: var(--azul-principal);
+    letter-spacing: 1px;
+    margin: 4px 0 8px 0;
+}
+
+.pill-servicio {
+    display: inline-block;
+    background-color: #ffffff;
+    border: 1px solid var(--borde-suave);
+    padding: 4px 14px;
+    border-radius: 999px;
+    font-size: 0.85rem;
+    font-weight: 600;
+}
+
+.ticket-metricas {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 12px;
+    padding-top: 12px;
+    border-top: 1px dashed var(--borde-suave);
+}
+
+.metrica-valor {
+    font-size: 1.25rem;
+    font-weight: 800;
+    color: var(--azul-oscuro);
+}
+
+/* Banner sala de espera estilo Figma */
+.turno-actual-banner {
+    background: linear-gradient(135deg, #155e8a, #0e4a70);
+    color: #ffffff;
+    border-radius: 16px;
+    padding: 26px 32px;
+    margin-bottom: 24px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 20px;
+}
+
+.banner-bloque-codigo {
+    display: flex;
+    align-items: center;
+    gap: 18px;
+}
+
+.banner-campana {
+    width: 56px;
+    height: 56px;
+    border-radius: 14px;
+    background-color: rgba(255, 255, 255, 0.14);
+    border: 1px solid rgba(255, 255, 255, 0.25);
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1.6rem;
+}
+
+.etiqueta-banner {
+    font-size: 0.78rem;
+    text-transform: uppercase;
+    letter-spacing: 1px;
+    opacity: 0.85;
+}
+
+.codigo-gigante {
+    font-size: 3.3rem;
+    font-weight: 800;
+    line-height: 1.05;
+}
+
+.info-paciente {
+    font-size: 1.55rem;
+    font-weight: 700;
+}
+
+.pill-consultorio-blanco {
+    background-color: #ffffff;
+    color: var(--azul-oscuro);
+    padding: 10px 20px;
+    border-radius: 10px;
+    font-size: 1.1rem;
+    font-weight: 800;
+    margin-top: 4px;
+    display: inline-block;
+}
+
+/* Lista limpia estilo sala de espera */
+.fila-espera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 13px 4px;
+    border-bottom: 1px solid #eef3f7;
+}
+
+.fila-espera:last-child {
+    border-bottom: none;
+}
+
+.fila-espera-izq {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+}
+
+.indice-cola {
+    color: #94a3b8;
+    font-weight: 700;
+    width: 20px;
+}
+
+.codigo-cola {
+    font-weight: 800;
+    color: var(--azul-principal);
+    font-size: 1.08rem;
+}
+
+/* Tablas administrativas */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    margin-top: 10px;
+}
+
+th,
+td {
+    padding: 12px 14px;
+    text-align: left;
+    border-bottom: 1px solid var(--borde-suave);
+    font-size: 0.96rem;
+}
+
+th {
+    background-color: var(--azul-suave);
+    color: var(--azul-oscuro);
+    font-weight: 700;
+}
+
+.badge {
+    display: inline-block;
+    padding: 3px 10px;
+    border-radius: 999px;
+    font-size: 0.78rem;
+    font-weight: 700;
+}
+
+.badge-espera {
+    background-color: #edf6fb;
+    color: var(--azul-principal);
+}
+
+.badge-llamado {
+    background-color: var(--verde-suave);
+    color: var(--verde-ok);
+}
+
+.badge-prioridad {
+    background-color: var(--rojo-suave);
+    color: var(--rojo-alerta);
+}
+
+.mensaje-estado {
+    padding: 12px 16px;
+    border-radius: 10px;
+    margin-bottom: 16px;
+    font-weight: 600;
+    display: none;
+}
+
+.mensaje-estado.visible {
+    display: block;
+}
+
+.mensaje-ok {
+    background-color: var(--verde-suave);
+    color: var(--verde-ok);
+    border: 1px solid #b8e4ca;
+}
+
+.mensaje-error {
+    background-color: var(--rojo-suave);
+    color: var(--rojo-alerta);
+    border: 1px solid #f2b8b8;
+}
+
+.caja-accesible-verde {
+    background-color: var(--verde-suave);
+    border: 1px solid #ccead8;
+    border-radius: 10px;
+    padding: 12px 14px;
+    margin-top: 14px;
+    color: var(--verde-ok);
+    font-size: 0.9rem;
+}
+
+.pie-pagina {
+    text-align: center;
+    padding: 20px;
+    color: var(--texto-suave);
+    font-size: 0.88rem;
+}
